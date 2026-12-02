@@ -245,7 +245,8 @@ def page(title, description, canonical, body, ld, og_type="website", extra_meta=
 
 
 NAV_LINKS = [("/#inicio", "Início"), ("/#solucoes", "Soluções"), ("/#servicos", "Serviços"),
-             ("/#produtos", "Produtos"), ("/blog/", "Blog"), ("/#sobre", "Sobre"), ("/#contato", "Contato")]
+             ("/#produtos", "Produtos"), ("/#como-trabalhamos", "Como trabalhamos"), ("/blog/", "Blog"),
+             ("/#sobre", "Sobre"), ("/#contato", "Contato")]
 
 HEADER = f"""<header id="header">
   <div class="wrap nav">
