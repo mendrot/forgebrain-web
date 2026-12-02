@@ -67,20 +67,38 @@ def site_css() -> str:
 
 BLOG_CSS = """
     /* ============ BLOG ============ */
-    .blog-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(36px, 4vw, 56px); border-bottom: 1px solid var(--border); background:
+    .blog-hero { padding: clamp(40px, 5vw, 64px) 0 clamp(28px, 3vw, 40px); border-bottom: 1px solid var(--border); background:
       radial-gradient(900px 400px at 80% -10%, rgba(240,112,32,.14), transparent 60%), var(--bg); }
-    .blog-hero h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; max-width: 760px; }
+    .blog-hero h1 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; max-width: 760px; }
     .blog-hero h1 em { font-style: normal; color: var(--accent); }
+    .month { margin-top: clamp(28px, 4vw, 44px); }
+    .month:first-child { margin-top: 0; }
+    .month-h { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .month-h::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .post-list { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+    .post-row { display: grid; grid-template-columns: 54px 1fr auto; gap: 18px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+      transition: transform .2s, border-color .2s; }
+    .post-row:hover { transform: translateX(3px); border-color: var(--accent-line); }
+    .post-day { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--fg); line-height: 1; text-align: center; }
+    .post-day small { display: block; font-size: 10px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+    .post-row .cat { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .post-row h2 { font-size: 16.5px; line-height: 1.35; letter-spacing: -.01em; margin-top: 4px; max-width: none; }
+    .post-row p { color: var(--muted); font-size: 13.5px; line-height: 1.55; margin-top: 4px;
+      display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .post-min { font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
+    @media (max-width: 600px) { .post-row { grid-template-columns: 44px 1fr; } .post-min { display: none; } .post-day { font-size: 18px; } }
+
+    /* cards (leia também) */
     .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     @media (max-width: 960px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .post-grid { grid-template-columns: 1fr; } }
-    .post-card { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 26px; transition: transform .2s, border-color .2s; }
+    .post-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; transition: transform .2s, border-color .2s; }
     .post-card:hover { transform: translateY(-3px); border-color: var(--accent-line); }
-    .post-card.featured { grid-column: 1 / -1; padding: clamp(28px, 4vw, 44px); background: linear-gradient(145deg, rgba(240,112,32,.14), var(--surface) 60%); }
-    .post-card.featured h2 { font-size: clamp(24px, 3vw, 34px); max-width: 820px; }
-    .post-card h2 { font-size: 19px; line-height: 1.3; letter-spacing: -.015em; }
-    .post-card p { color: var(--muted); font-size: 14.5px; line-height: 1.65; flex: 1; }
+    .post-card h2 { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; max-width: none; }
+    .post-card p { color: var(--muted); font-size: 14px; line-height: 1.6; flex: 1; }
     .post-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: 11px;
       letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
     .post-meta .cat { color: var(--accent); font-weight: 600; }
@@ -88,12 +106,12 @@ BLOG_CSS = """
     .post-card .more { color: var(--accent); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
 
     /* artigo */
-    .article-head { padding: clamp(48px, 6vw, 80px) 0 clamp(28px, 3vw, 40px); }
+    .article-head { padding: clamp(36px, 5vw, 56px) 0 clamp(20px, 2.5vw, 32px); }
     .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--dim); margin-bottom: 22px; }
     .crumbs a:hover { color: var(--fg); }
-    .article-head h1 { font-size: clamp(30px, 4vw, 50px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; max-width: 860px; }
-    .article-head .lead { max-width: 760px; }
-    .article-head .post-meta { margin-top: 22px; }
+    .article-head h1 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; max-width: 760px; }
+    .article-head .lead { max-width: 760px; margin-top: 12px; font-size: 16px; }
+    .article-head .post-meta { margin-top: 16px; }
     .article { max-width: 760px; margin: 0 auto; padding-bottom: clamp(48px, 6vw, 80px); font-size: 17px; line-height: 1.8; color: #D6DEF2; }
     .article > * + * { margin-top: 1.15em; }
     .article h2 { font-size: clamp(23px, 2.6vw, 30px); margin-top: 2em; letter-spacing: -.02em; max-width: none; color: var(--fg); }
@@ -406,7 +424,25 @@ def build_index(posts):
           "description": "Tecnologia, dados e inteligência artificial explicados para quem decide.",
           "publisher": {"@id": SITE + "/#organization"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE + p["url"], "datePublished": p["date"].isoformat()} for p in posts]}
-    cards = [card(posts[0], featured=True)] + [card(p, delay=min(i, 5)) for i, p in enumerate(posts[1:], 1)] if posts else []
+    groups = []
+    for p in posts:
+        key = (p["date"].year, p["date"].month)
+        if not groups or groups[-1][0] != key:
+            groups.append((key, []))
+        groups[-1][1].append(p)
+    sections = []
+    for (y, m), items in groups:
+        rows = "\n".join(f"""      <a class="post-row reveal" href="{p['url']}">
+        <span class="post-day">{p['date'].day:02d}<small>{MONTHS[m - 1][:3]}</small></span>
+        <div><span class="cat">{html.escape(p['category'])}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['description'])}</p></div>
+        <span class="post-min">{p['reading_time']} min</span>
+      </a>""" for p in items)
+        sections.append(f"""    <section class="month">
+      <h2 class="month-h">{MONTHS[m - 1].capitalize()} de {y}</h2>
+      <div class="post-list">
+{rows}
+      </div>
+    </section>""")
     body = f"""<section class="blog-hero">
   <div class="wrap">
     <span class="eyebrow">Blog</span>
@@ -414,11 +450,9 @@ def build_index(posts):
     <p class="lead">Guias práticos sobre inteligência artificial, automação e dados para empresas, em linguagem de negócio. Sem jargão, com exemplos reais.</p>
   </div>
 </section>
-<section class="section">
+<section class="section" style="padding-top: clamp(36px, 4vw, 56px)">
   <div class="wrap">
-    <div class="post-grid">
-      {chr(10).join(cards)}
-    </div>
+{chr(10).join(sections)}
   </div>
 </section>
 {CTA}"""
