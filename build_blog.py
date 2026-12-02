@@ -244,9 +244,8 @@ def page(title, description, canonical, body, ld, og_type="website", extra_meta=
 """
 
 
-NAV_LINKS = [("/#inicio", "Início"), ("/#solucoes", "Soluções"), ("/#servicos", "Serviços"),
-             ("/#produtos", "Produtos"), ("/#como-trabalhamos", "Como trabalhamos"), ("/blog/", "Blog"),
-             ("/#sobre", "Sobre"), ("/#contato", "Contato")]
+NAV_LINKS = [("/#servicos", "Serviços"), ("/#solucoes", "IA na prática"), ("/#produtos", "Produtos"),
+             ("/#como-trabalhamos", "Como trabalhamos"), ("/blog/", "Blog"), ("/#sobre", "Sobre")]
 
 HEADER = f"""<header id="header">
   <div class="wrap nav">
@@ -270,6 +269,7 @@ HEADER = f"""<header id="header">
 </header>
   <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel">
 {chr(10).join(f'    <a href="{h}">{t}</a>' for h, t in NAV_LINKS)}
+    <a href="/#contato">Contato</a>
     <a href="/#contato" class="btn btn-lg">Fale com a forgeBRAIN</a>
   </nav>"""
 
@@ -290,8 +290,8 @@ FOOTER = f"""<footer>
         <div class="foot-h">Navegação</div>
         <div class="foot-links">
           <a href="/#inicio">Início</a>
-          <a href="/#solucoes">Soluções</a>
           <a href="/#servicos">Serviços</a>
+          <a href="/#solucoes">IA na prática</a>
           <a href="/#produtos">Software as a Service</a>
           <a href="/blog/">Blog</a>
           <a href="/#contato">Contato</a>
