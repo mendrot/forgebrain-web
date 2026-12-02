@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog forgeBRAIN | IA, dados e tecnologia para empresas</title>
+  <meta name="description" content="Guias práticos sobre inteligência artificial, automação e dados para empresas, em linguagem de negócio.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0D1421">
+  <meta property="og:site_name" content="forgeBRAIN Soluções">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://forgebrain.com.br/blog/">
+  <meta property="og:title" content="Blog forgeBRAIN | IA, dados e tecnologia para empresas">
+  <meta property="og:description" content="Guias práticos sobre inteligência artificial, automação e dados para empresas, em linguagem de negócio.">
+  <meta property="og:image" content="https://forgebrain.com.br/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog forgeBRAIN | IA, dados e tecnologia para empresas">
+  <meta name="twitter:description" content="Guias práticos sobre inteligência artificial, automação e dados para empresas, em linguagem de negócio.">
+  <meta name="twitter:image" content="https://forgebrain.com.br/og-image.png">
+  <link rel="icon" type="image/png" href="/logo_fundo.png">
+  <link rel="canonical" href="https://forgebrain.com.br/blog/">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PPQ77QTZXH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PPQ77QTZXH');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://forgebrain.com.br/blog/#blog",
+  "url": "https://forgebrain.com.br/blog/",
+  "name": "Blog forgeBRAIN",
+  "inLanguage": "pt-BR",
+  "description": "Tecnologia, dados e inteligência artificial explicados para quem decide.",
+  "publisher": {
+    "@id": "https://forgebrain.com.br/#organization"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "IA para pequenas empresas: por onde começar e quanto custa",
+      "url": "https://forgebrain.com.br/blog/ia-para-pequenas-empresas/",
+      "datePublished": "2026-12-03"
+    }
+  ]
+}
+  </script>
+
+  <style>
+/* ============ DESIGN TOKENS ============ */
+    :root {
+      --bg:        #0D1421;
+      --bg-deep:   #090E18;
+      --surface:   #141E30;
+      --surface-2: #1A2640;
+      --fg:        #EDF2FF;
+      --muted:     #8BA0C8;
+      --dim:       #4A5A7A;
+      --border:    rgba(255,255,255,0.08);
+      --border-2:  rgba(255,255,255,0.14);
+      --accent:    #F07020;
+      --accent-2:  #FF9A4D;
+      --accent-dk: #D86010;
+      --accent-soft: rgba(240,112,32,.10);
+      --accent-line: rgba(240,112,32,.28);
+      --green:     #3DD68C;
+      --font:      'Inter', -apple-system, system-ui, sans-serif;
+      --mono:      'JetBrains Mono', ui-monospace, monospace;
+      --radius:    14px;
+      --radius-sm: 8px;
+      --gutter:    clamp(20px, 5vw, 72px);
+      --max:       1200px;
+      --ease:      cubic-bezier(.22,.61,.36,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    button { font-family: inherit; }
+
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+    .section { padding: clamp(72px, 9vw, 120px) 0; position: relative; }
+    .section-alt { background: var(--bg-deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* Eyebrow + headings */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+    h2 {
+      font-size: clamp(28px, 3.4vw, 42px); font-weight: 800;
+      line-height: 1.12; letter-spacing: -.025em; max-width: 720px;
+    }
+    h2 em { font-style: normal; color: var(--accent); }
+    .lead { color: var(--muted); font-size: clamp(15px, 1.25vw, 17.5px); max-width: 680px; margin-top: 18px; line-height: 1.7; }
+    .section-head { margin-bottom: clamp(36px, 5vw, 56px); }
+    .section-head.center { text-align: center; }
+    .section-head.center h2, .section-head.center .lead { margin-left: auto; margin-right: auto; }
+    .section-head.center .eyebrow::before { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600; line-height: 1;
+      background: var(--accent); color: #fff;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: background .18s, box-shadow .18s, transform .18s, border-color .18s, color .18s;
+    }
+    .btn:hover { background: var(--accent-dk); box-shadow: 0 8px 24px rgba(240,112,32,.32); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-ghost { background: transparent; color: var(--fg); border-color: var(--border-2); }
+    .btn-ghost:hover { background: rgba(255,255,255,.04); border-color: var(--accent); color: var(--accent); box-shadow: none; }
+    .btn-lg { padding: 16px 30px; font-size: 15.5px; border-radius: 12px; }
+    @media (max-width: 480px) { .btn { white-space: normal; text-align: center; line-height: 1.25; } }
+    .btn-wa { background: #25D366; }
+    .btn-wa:hover { background: #1DB954; box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .08s; }
+    .reveal[data-delay="2"] { transition-delay: .16s; }
+    .reveal[data-delay="3"] { transition-delay: .24s; }
+    .reveal[data-delay="4"] { transition-delay: .32s; }
+    .reveal[data-delay="5"] { transition-delay: .40s; }
+
+    /* ============ HEADER ============ */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13,20,33,.72);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s, background .25s;
+    }
+    header.scrolled { border-bottom-color: var(--border); background: rgba(13,20,33,.9); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+    .logo { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .logo img { width: 38px; height: 38px; object-fit: contain; background: #fff; border-radius: 9px; padding: 2px; }
+    .logo-name { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+    .logo-name span { color: var(--accent); }
+    .logo-sub { font-size: 9px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
+    .menu { display: flex; align-items: center; gap: 4px; }
+    .menu a {
+      padding: 8px 11px; border-radius: 8px; white-space: nowrap;
+      font-size: 13.5px; font-weight: 500; color: var(--muted);
+      transition: color .15s, background .15s;
+    }
+    @media (max-width: 1180px) { .menu a { padding: 8px 9px; font-size: 13px; } }
+    .menu a:hover, .menu a.active { color: var(--fg); background: rgba(255,255,255,.05); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .burger {
+      display: none; width: 42px; height: 42px; border-radius: 9px;
+      border: 1px solid var(--border-2); background: transparent; color: var(--fg); cursor: pointer;
+      align-items: center; justify-content: center;
+    }
+    .burger svg { width: 20px; height: 20px; }
+    .mobile-nav {
+      display: none; position: fixed; inset: 76px 0 0 0; z-index: 49;
+      background: var(--bg-deep); padding: 20px var(--gutter) 40px;
+      flex-direction: column; gap: 4px; overflow-y: auto;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { padding: 14px 10px; font-size: 18px; font-weight: 600; border-bottom: 1px solid var(--border); }
+    .mobile-nav .btn { margin-top: 18px; }
+    @media (max-width: 1060px) {
+      .menu { display: none; }
+      .burger { display: inline-flex; }
+      .nav-cta .btn { display: none; }
+    }
+
+    /* ============ FOOTER ============ */
+    footer { border-top: 1px solid var(--border); background: var(--bg-deep); padding: 56px 0 28px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+    @media (max-width: 800px) { .foot-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .foot-desc { color: var(--muted); font-size: 14px; max-width: 320px; margin-top: 16px; line-height: 1.65; }
+    .foot-h { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; margin-bottom: 16px; }
+    .foot-links { display: grid; gap: 10px; }
+    .foot-links a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); transition: color .14s; }
+    .foot-links a:hover { color: var(--fg); }
+    .foot-links svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+    .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--dim); }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 40;
+      width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 30px rgba(37,211,102,.4); transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.06); }
+    .wa-float svg { width: 28px; height: 28px; }
+  
+    /* ============ BLOG ============ */
+    .blog-hero { padding: clamp(40px, 5vw, 64px) 0 clamp(28px, 3vw, 40px); border-bottom: 1px solid var(--border); background:
+      radial-gradient(900px 400px at 80% -10%, rgba(240,112,32,.14), transparent 60%), var(--bg); }
+    .blog-hero h1 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; max-width: 760px; }
+    .blog-hero h1 em { font-style: normal; color: var(--accent); }
+    .month { margin-top: clamp(28px, 4vw, 44px); }
+    .month:first-child { margin-top: 0; }
+    .month-h { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .month-h::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .post-list { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+    .post-row { display: grid; grid-template-columns: 54px 1fr auto; gap: 18px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+      transition: transform .2s, border-color .2s; }
+    .post-row:hover { transform: translateX(3px); border-color: var(--accent-line); }
+    .post-day { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--fg); line-height: 1; text-align: center; }
+    .post-day small { display: block; font-size: 10px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+    .post-row .cat { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .post-row h2 { font-size: 16.5px; line-height: 1.35; letter-spacing: -.01em; margin-top: 4px; max-width: none; }
+    .post-row p { color: var(--muted); font-size: 13.5px; line-height: 1.55; margin-top: 4px;
+      display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .post-min { font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
+    @media (max-width: 600px) { .post-row { grid-template-columns: 44px 1fr; } .post-min { display: none; } .post-day { font-size: 18px; } }
+
+    /* cards (leia também) */
+    .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 960px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .post-grid { grid-template-columns: 1fr; } }
+    .post-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; transition: transform .2s, border-color .2s; }
+    .post-card:hover { transform: translateY(-3px); border-color: var(--accent-line); }
+    .post-card h2 { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; max-width: none; }
+    .post-card p { color: var(--muted); font-size: 14px; line-height: 1.6; flex: 1; }
+    .post-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: 11px;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .post-meta .cat { color: var(--accent); font-weight: 600; }
+    .post-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--dim); }
+    .post-card .more { color: var(--accent); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* artigo */
+    .article-head { padding: clamp(36px, 5vw, 56px) 0 clamp(20px, 2.5vw, 32px); }
+    .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--dim); margin-bottom: 22px; }
+    .crumbs a:hover { color: var(--fg); }
+    .article-head h1 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; max-width: 760px; }
+    .article-head .lead { max-width: 760px; margin-top: 12px; font-size: 16px; }
+    .article-head .post-meta { margin-top: 16px; }
+    .article { max-width: 760px; margin: 0 auto; padding-bottom: clamp(48px, 6vw, 80px); font-size: 17px; line-height: 1.8; color: #D6DEF2; }
+    .article > * + * { margin-top: 1.15em; }
+    .article h2 { font-size: clamp(23px, 2.6vw, 30px); margin-top: 2em; letter-spacing: -.02em; max-width: none; color: var(--fg); }
+    .article h3 { font-size: 20px; font-weight: 700; margin-top: 1.6em; color: var(--fg); }
+    .article p strong, .article li strong { color: var(--fg); }
+    .article ul, .article ol { padding-left: 1.3em; }
+    .article ul { list-style: disc; }
+    .article ol { list-style: decimal; }
+    .article li { margin-top: .45em; }
+    .article li::marker { color: var(--accent); }
+    .article a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+    .article a:hover { text-decoration-color: var(--accent); }
+    .article blockquote { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; color: var(--muted); font-style: italic; }
+    .article table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 1.4em; }
+    .article th, .article td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .article th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+    .article tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+    .article hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+    .article code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: 2px 6px; border-radius: 6px; }
+    @media (max-width: 600px) { .article { font-size: 16px; } .article table { display: block; overflow-x: auto; } }
+
+    /* CTA no fim do artigo */
+    .post-cta { max-width: 760px; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--accent-line);
+      background: linear-gradient(145deg, rgba(240,112,32,.16), rgba(240,112,32,.04)); padding: clamp(28px, 4vw, 44px); }
+    .post-cta h2 { font-size: clamp(22px, 2.6vw, 30px); max-width: none; }
+    .post-cta p { color: var(--muted); margin-top: 12px; line-height: 1.7; max-width: 620px; }
+    .post-cta .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+    .related { padding: clamp(48px, 6vw, 80px) 0; }
+    .related h2 { font-size: 24px; margin-bottom: 22px; }
+    .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-top: 28px; }
+    .back:hover { color: var(--fg); }
+
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="forgeBRAIN Soluções — início">
+      <img src="/logo_fundo.png" alt="Logo forgeBRAIN Soluções" width="38" height="38">
+      <div>
+        <div class="logo-name">forge<span>BRAIN</span></div>
+        <div class="logo-sub">Soluções</div>
+      </div>
+    </a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="/#servicos">Serviços</a>
+      <a href="/#solucoes">IA na prática</a>
+      <a href="/#produtos">Produtos</a>
+      <a href="/#como-trabalhamos">Como trabalhamos</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/#sobre">Sobre</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="/#contato" class="btn">Fale com a forgeBRAIN</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel">
+    <a href="/#servicos">Serviços</a>
+    <a href="/#solucoes">IA na prática</a>
+    <a href="/#produtos">Produtos</a>
+    <a href="/#como-trabalhamos">Como trabalhamos</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#sobre">Sobre</a>
+    <a href="/#contato">Contato</a>
+    <a href="/#contato" class="btn btn-lg">Fale com a forgeBRAIN</a>
+  </nav>
+
+<main>
+<section class="blog-hero">
+  <div class="wrap">
+    <span class="eyebrow">Blog</span>
+    <h1>Tecnologia, dados e IA <em>explicados para quem decide</em></h1>
+    <p class="lead">Guias práticos sobre inteligência artificial, automação e dados para empresas, em linguagem de negócio. Sem jargão, com exemplos reais.</p>
+  </div>
+</section>
+<section class="section" style="padding-top: clamp(36px, 4vw, 56px)">
+  <div class="wrap">
+    <section class="month">
+      <h2 class="month-h">Dezembro de 2026</h2>
+      <div class="post-list">
+      <a class="post-row reveal" href="/blog/ia-para-pequenas-empresas/">
+        <span class="post-day">03<small>dez</small></span>
+        <div><span class="cat">Começando com IA</span><h2>IA para pequenas empresas: por onde começar e quanto custa</h2><p>Um guia direto para quem tem um negócio pequeno e quer usar inteligência artificial sem desperdiçar dinheiro: o que fazer primeiro, o que evitar e quanto custa cada caminho.</p></div>
+        <span class="post-min">7 min</span>
+      </a>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="post-cta reveal">
+      <span class="eyebrow">Próximo passo</span>
+      <h2>Quer ver como isso funciona no seu negócio?</h2>
+      <p>A primeira conversa com a forgeBRAIN é um diagnóstico inicial: entendemos o seu contexto e mapeamos onde tecnologia, dados e IA geram mais retorno para você. Sem compromisso com nenhuma ferramenta.</p>
+      <div class="ctas">
+        <a href="/#contato" class="btn btn-lg">Fale com a forgeBRAIN</a>
+        <a href="https://wa.me/5511982411760?text=Ol%C3%A1%2C%20vim%20pelo%20blog%20da%20forgeBRAIN%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="btn btn-lg btn-ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg> Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo" aria-label="forgeBRAIN Soluções">
+          <img src="/logo_fundo.png" alt="Logo forgeBRAIN Soluções" width="38" height="38">
+          <div>
+            <div class="logo-name">forge<span>BRAIN</span></div>
+            <div class="logo-sub">Soluções</div>
+          </div>
+        </a>
+        <p class="foot-desc">Consultoria, tecnologia, dados e IA para acelerar empresas. Forjamos soluções inteligentes para transformar desafios de negócio em resultado.</p>
+      </div>
+      <div>
+        <div class="foot-h">Navegação</div>
+        <div class="foot-links">
+          <a href="/#inicio">Início</a>
+          <a href="/#servicos">Serviços</a>
+          <a href="/#solucoes">IA na prática</a>
+          <a href="/#produtos">Software as a Service</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#contato">Contato</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h">Contato</div>
+        <div class="foot-links">
+          <a href="mailto:contato@forgebrain.com.br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>contato@forgebrain.com.br</a>
+          <a href="https://wa.me/5511982411760" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>WhatsApp +55 11 98241-1760</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> forgeBRAIN Soluções. Todos os direitos reservados.</span>
+      <span>CNPJ 67.521.057/0001-07</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511982411760?text=Ol%C3%A1%2C%20vim%20pelo%20blog%20da%20forgeBRAIN%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+
+<script>
+(function () {
+  var header = document.getElementById('header');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 12); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var burger = document.getElementById('burger'), mnav = document.getElementById('mobileNav');
+  burger.addEventListener('click', function () {
+    var open = mnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    a.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'whatsapp', source: 'blog' }); });
+  });
+})();
+</script>
+</body>
+</html>
