@@ -1,0 +1,11 @@
+# material pessoal / nao publicar
+bot.md
+.playwright-mcp/
+# temporarios
+*.log
+Thumbs.db
+.DS_Store
+
+# material interno, fora do repositorio publico
+CLAUDE.md
+projetos/
