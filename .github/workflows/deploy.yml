@@ -30,6 +30,7 @@ jobs:
           mkdir -p dist
           cp index.html logo_fundo.png og-image.png robots.txt sitemap.xml dist/
           if [ -d blog ]; then cp -r blog dist/; fi
+          if [ -d iagendador ]; then cp -r iagendador dist/; fi
           ls -laR dist | head -40
 
       - name: Publicar na branch "site" (lida pela Hostinger)
